@@ -1,30 +1,30 @@
+![Cloud-Native DevSecOps Lab](assets/hero.svg)
+
 # Cloud-Native DevSecOps Lab
 
-**A local K3s security lab that uses Security Desk, a remediation-tracking application, to test release, runtime, and recovery controls.**
+**A local K3s lab that takes a remediation-tracking application through scanning, signing, controlled deployment, runtime detection and recovery.**
 
-[Verified results](#verified-results) · [Architecture](#architecture) · [Release pipeline](#release-pipeline) · [Run the checks](#reproduce)
+![signed images verified locally](https://img.shields.io/badge/signed_images-verified_locally-2ea44f?style=flat-square) ![restore tested](https://img.shields.io/badge/restore-tested-2ea44f?style=flat-square) ![hosted pipeline pending](https://img.shields.io/badge/hosted_pipeline-pending-d29922?style=flat-square)
 
-[![Security Desk operator view with a finding, its severity, and remediation status](evidence/live/desk-operator.png)](evidence/live/desk-operator.png)
+[Status and roadmap](#status-and-roadmap) · [Portfolio](https://github.com/Hrr-Yassin) · [LinkedIn](https://linkedin.com/in/yassine-elharran)
 
-*Security Desk operator view from the lab exercise. Operators record findings and update remediation status. Reviewers have read-only access. [Reviewer view](evidence/live/desk-reviewer.png)*
+## Overview
 
-## Verified results
+A vulnerable or tampered image should never reach production unnoticed. The lab implements a delivery chain where **only checked and signed software runs, and where incidents are visible and recoverable**.
 
-| Area | Evidence |
-| --- | --- |
-| Dedicated K3s lab | Signed image deployment, access and admission controls, trusted HTTPS, and browser checks for Security Desk and Grafana |
-| Runtime monitoring | Falco alert observed through Loki and Alertmanager |
-| Recovery | Encrypted backup restored into a fresh workload |
-| Disposable VM | Full teardown and local execution of the GitHub workflow deployment step on Docker and K3d |
-| Pending | GitHub-hosted validation and promotion, and deployment of the optional AWS extension |
+## Status and roadmap
 
-[Acceptance report](docs/assessment.md) · [Sanitized evidence](evidence/)
+| Capability | Scope | Status |
+| --- | --- | --- |
+| **Gate the code** | SAST, secret, dependency and configuration checks (run locally) | Verified |
+| **Trust the artifact** | SBOM, signature and deployment by digest | Verified |
+| **Harden the cluster** | RBAC, admission, Pod Security, network isolation | Verified |
+| **Detect at runtime** | Falco events through to alerts and dashboards | Verified |
+| **Recover** | Encrypted backup restored into a fresh workload | Verified |
+| **Run it on GitHub** | Hosted validation, keyless signing and promotion | Planned |
+| **Extend to AWS** | Deploy the validated AWS security extension | Planned |
 
-## Grafana dashboard
-
-The live dashboard brings application metrics, Kubernetes audit activity, and Falco runtime events into one view.
-
-[![Grafana overview captured during live lab validation](evidence/live/grafana-overview.png)](evidence/live/grafana-overview.png)
+**Verified**: measured in the lab. **Partial**: measured in part. **Planned**: not yet built or proven.
 
 ## Architecture
 
@@ -68,6 +68,24 @@ flowchart LR
 ```
 
 The diagram describes the workflow defined in the repository. The validation table records which steps have been exercised.
+
+## Verified results
+
+| Area | Evidence |
+| --- | --- |
+| Dedicated K3s lab | Signed image deployment, access and admission controls, trusted HTTPS, and browser checks for Security Desk and Grafana |
+| Runtime monitoring | Falco alert observed through Loki and Alertmanager |
+| Recovery | Encrypted backup restored into a fresh workload |
+| Disposable VM | Full teardown and local execution of the GitHub workflow deployment step on Docker and K3d |
+| Pending | GitHub-hosted validation and promotion, and deployment of the optional AWS extension |
+
+[Acceptance report](docs/assessment.md) · [Sanitized evidence](evidence/)
+
+## Grafana dashboard
+
+The live dashboard brings application metrics, Kubernetes audit activity, and Falco runtime events into one view.
+
+[![Grafana overview captured during live lab validation](evidence/live/grafana-overview.png)](evidence/live/grafana-overview.png)
 
 ## Reproduce
 
